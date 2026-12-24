@@ -142,9 +142,13 @@ footer p { color: var(--fl-muted); font-size: 0.9rem; }
     background-color: var(--fl-canvas);
 }
 
-@media (max-width: 768px) {
-    header { flex-direction: column; padding: 14px; gap: 12px; }
-    nav { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; }
-    nav a { margin: 0 10px; }
+@media (max-width: 960px) {
+    /* 導覽列在手機/平板維持單行:字級與間距隨螢幕寬度縮放,避免折行加高 header 蓋住 hero */
+    html { scroll-padding-top: 24px; }
+    header { flex-direction: column; padding: 12px 8px 2px; gap: 2px; }
+    header h1 { font-size: clamp(1.05rem, 5.3vw, 1.25rem); white-space: nowrap; }
+    nav { display: flex; align-items: center; justify-content: center; gap: clamp(8px, 2.6vw, 20px); }
+    nav a { margin: 0; padding: 10px 0; font-size: clamp(0.72rem, 3.6vw, 0.95rem); white-space: nowrap; }
+    nav a::after { bottom: 4px; }
     .theme-toggle { margin-left: 10px; }
 }

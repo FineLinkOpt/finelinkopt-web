@@ -117,7 +117,7 @@
 
         /* Services / Cards */
         .services-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
             gap: 24px; max-width: 1200px; margin: 0 auto;
         }
         .service-card {
@@ -170,15 +170,19 @@
         }
         .contact-box p { font-size: 1.08rem; margin-bottom: 30px; color: var(--fl-soft); }
         .contact-info { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; }
-        .info-item { display: flex; align-items: center; font-size: 1.05rem; color: var(--fl-ink); }
+        .info-item { display: flex; align-items: center; text-align: left; font-size: 1.05rem; color: var(--fl-ink); }
         .info-item i { color: var(--fl-green-600); margin-right: 10px; font-size: 1.35rem; }
+        .info-item a { color: inherit; text-decoration: none; padding: 8px 0; margin: -8px 0; overflow-wrap: anywhere; transition: color var(--transition-speed); }
+        .info-item a:hover { color: var(--fl-green-600); text-decoration: underline; text-underline-offset: 4px; }
 
         @media (max-width: 900px) {
             .adv-container { grid-template-columns: 1fr; }
             .adv-image { height: 300px; }
         }
         @media (max-width: 768px) {
+            .hero { padding-top: 132px; }
             .hero h2 { font-size: 2.2rem; }
+            .contact-box { padding: 40px 22px; }
         }
     </style>
 </head>
@@ -339,7 +343,7 @@
 
     <section class="cases" id="cases">
         <h2 class="section-title">實戰案例</h2>
-        <div class="services-grid" style="grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));">
+        <div class="services-grid" style="grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr));">
             <div class="service-card" style="display: flex; flex-direction: column;">
                 <picture>
                     <source srcset="./assets/PXL_20250421_084229985.webp" type="image/webp">
@@ -438,11 +442,11 @@
             <div class="contact-info" style="flex-direction: column; align-items: center; gap: 18px;">
                 <div class="info-item" style="width: 100%; max-width: 400px; justify-content: flex-start;">
                     <i class="ph-fill ph-phone" style="width: 30px; text-align: center;"></i>
-                    <span>+886 987 290 747</span>
+                    <a href="tel:+886987290747">+886 987 290 747</a>
                 </div>
                 <div class="info-item" style="width: 100%; max-width: 400px; justify-content: flex-start;">
                     <i class="ph-fill ph-envelope" style="width: 30px; text-align: center;"></i>
-                    <span>jim_wang@finelinkopt.com</span>
+                    <a href="mailto:jim_wang@finelinkopt.com">jim_wang@finelinkopt.com</a>
                 </div>
                 <div class="info-item" style="width: 100%; max-width: 400px; justify-content: flex-start;">
                     <i class="ph-fill ph-map-pin" style="width: 30px; text-align: center;"></i>
