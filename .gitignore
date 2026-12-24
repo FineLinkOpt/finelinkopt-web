@@ -1,0 +1,11 @@
+# 本 repo 為公開：只放網站檔案，內部文件與工作素材一律不進 repo
+/docs/
+/CLAUDE.md
+/.claude/
+/backup/
+/files*/
+/svg_icons/
+/assets/files/
+/assets/3D檢測/偏光板翹曲/
+/assets/3D檢測/記憶體模組/
+/螢幕擷取畫面*
