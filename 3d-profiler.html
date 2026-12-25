@@ -14,13 +14,13 @@
     <meta property="og:url" content="https://www.finelinkopt.com/3d-profiler.html">
     <meta property="og:title" content="Topo-Engine｜µm 級 3D 輪廓與翹曲量測 | 佳聯光學科技">
     <meta property="og:description" content="FPP 結構光技術，微米級精度，適用於偏光板等半透明光學膜、軟性材料與精密結構量測。">
-    <meta property="og:image" content="https://www.finelinkopt.com/assets/3D%E6%AA%A2%E6%B8%AC/FineLink%E5%A4%96%E8%A7%80%E5%9C%96.png">
+    <meta property="og:image" content="https://www.finelinkopt.com/assets/3D%E6%AA%A2%E6%B8%AC/Topo-Engine%E5%A4%96%E8%A7%80%E7%A4%BA%E6%84%8F%E5%9C%96.jpg">
     <meta property="og:image:alt" content="佳聯光學科技 — 桌上型 3D 輪廓量測設備">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Topo-Engine｜µm 級 3D 輪廓與翹曲量測 | 佳聯光學科技">
     <meta name="twitter:description" content="FPP 結構光技術，微米級精度，整合 AI 偵測與 OCR。">
-    <meta name="twitter:image" content="https://www.finelinkopt.com/assets/3D%E6%AA%A2%E6%B8%AC/FineLink%E5%A4%96%E8%A7%80%E5%9C%96.png">
+    <meta name="twitter:image" content="https://www.finelinkopt.com/assets/3D%E6%AA%A2%E6%B8%AC/Topo-Engine%E5%A4%96%E8%A7%80%E7%A4%BA%E6%84%8F%E5%9C%96.jpg">
 
     <link rel="icon" type="image/png" href="./assets/FineLinK_Logo_Rect1.png">
     <link rel="apple-touch-icon" href="./assets/FineLinK_Logo_Rect1.png">
@@ -32,16 +32,16 @@
       "name": "Topo-Engine 3D 輪廓量測設備",
       "category": "工業檢測設備 / 3D 量測",
       "description": "採用 FPP (Fringe Projection Profilometry) 結構光技術，提供非接觸式微米級 3D 輪廓量測，適用於偏光板等半透明光學膜、軟性材料與精密結構檢測，整合 AI 偵測與 OCR 功能。",
-      "image": "https://www.finelinkopt.com/assets/3D%E6%AA%A2%E6%B8%AC/FineLink%E5%A4%96%E8%A7%80%E5%9C%96.png",
+      "image": "https://www.finelinkopt.com/assets/3D%E6%AA%A2%E6%B8%AC/Topo-Engine%E5%A4%96%E8%A7%80%E7%A4%BA%E6%84%8F%E5%9C%96.jpg",
       "url": "https://www.finelinkopt.com/3d-profiler.html",
       "brand": { "@type": "Brand", "name": "FineLink Optical Technology" },
       "manufacturer": { "@type": "Organization", "name": "佳聯光學科技股份有限公司", "url": "https://www.finelinkopt.com/" },
       "additionalProperty": [
-        { "@type": "PropertyValue", "name": "量測範圍", "value": "50*38*40 mm" },
-        { "@type": "PropertyValue", "name": "X、Y軸解析度", "value": "20 um" },
-        { "@type": "PropertyValue", "name": "Z軸解析度", "value": "15 um" },
-        { "@type": "PropertyValue", "name": "元件級動態重複精度 (1σ)", "value": "≤ 7.0 μm" },
-        { "@type": "PropertyValue", "name": "資料點數", "value": "2592*1944" }
+        { "@type": "PropertyValue", "name": "量測範圍", "value": "185 × 103 × 50 mm" },
+        { "@type": "PropertyValue", "name": "X、Y 軸解析度", "value": "72 μm/px" },
+        { "@type": "PropertyValue", "name": "Z 軸解析度 (1σ, P95)", "value": "≤ 6 μm" },
+        { "@type": "PropertyValue", "name": "重複精度 (1σ)", "value": "≤ 2 μm" },
+        { "@type": "PropertyValue", "name": "資料點數", "value": "2592 × 1440" }
       ]
     }
     </script>
@@ -64,8 +64,8 @@
                (CSS 語法限制:純色無法疊在背景圖片之上,故仍需以 linear-gradient 語法承載,但頭尾同色即為視覺上的純色平塗) */
             background:
                 linear-gradient(rgba(29,138,100,0.82), rgba(29,138,100,0.82)),
-                image-set(url('./assets/3D檢測/FineLink外觀圖.webp') type('image/webp'),
-                    url('./assets/3D檢測/FineLink外觀圖.png') type('image/png')) center/cover no-repeat;
+                image-set(url('./assets/3D檢測/Topo-Engine外觀示意圖.webp') type('image/webp'),
+                    url('./assets/3D檢測/Topo-Engine外觀示意圖.jpg') type('image/jpeg')) center/cover no-repeat;
         }
         .hero-topo { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
         .hero-title { position: relative; z-index: 1; font-size: 2.6rem; font-weight: 500; margin-bottom: 18px; color: var(--fl-green-50); }
@@ -81,9 +81,10 @@
         .product-image-container {
             border-radius: var(--radius-card); border: 1px solid var(--fl-line);
             background: var(--fl-surface); padding: 24px;
-            display: flex; justify-content: center; align-items: center;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
         }
         .product-image-container img { max-width: 100%; height: auto; border-radius: 8px; }
+        .image-caption { margin-top: 12px; font-size: 0.82rem; color: var(--fl-muted); text-align: center; }
         .product-details { text-align: left; }
         .feature-list { list-style: none; }
         .feature-list li { margin-bottom: 22px; display: flex; align-items: flex-start; }
@@ -206,12 +207,13 @@
         <div class="product-showcase">
             <div class="product-image-container">
                 <picture>
-                    <source srcset="./assets/3D檢測/FineLink外觀圖.webp" type="image/webp">
+                    <source srcset="./assets/3D檢測/Topo-Engine外觀示意圖.webp" type="image/webp">
                     <img oncontextmenu='return false;' draggable='false' fetchpriority="high"
-                        width="1684" height="1684"
-                        src="./assets/3D檢測/FineLink外觀圖.png"
-                        alt="桌上型 3D 輪廓量測設備外觀">
+                        width="1400" height="1400"
+                        src="./assets/3D檢測/Topo-Engine外觀示意圖.jpg"
+                        alt="Topo-Engine DLP 3D 輪廓量測設備外觀示意圖">
                 </picture>
+                <p class="image-caption">外觀示意圖，實際外觀以出貨機型為準</p>
             </div>
             <div class="product-details">
                 <ul class="feature-list">
@@ -311,29 +313,28 @@
 
     <section class="section-alt">
         <h2 class="section-title">工業級規格</h2>
-        <p class="lead-center">依工件尺寸提供兩種量測配置：高精度模式聚焦元件級微米量測，大視野翹曲模式則涵蓋大尺寸面板的整體變形檢測。</p>
+        <p class="lead-center">採用 DLP 結構光投影，單次取像視野達 185 × 103 mm，適用於大尺寸工件的整體翹曲與表面輪廓量測。</p>
         <div class="spec-table-wrap">
             <table class="spec-table">
                 <thead>
                     <tr>
                         <th scope="col">規格項目</th>
-                        <th scope="col">高精度模式<span>元件級精密量測</span></th>
-                        <th scope="col">大視野翹曲模式<span>大尺寸面板 / 偏光板</span></th>
+                        <th scope="col">大視野翹曲量測<span>DLP 結構光</span></th>
                     </tr>
                 </thead>
                 <tbody>
-                    <tr><th scope="row">量測範圍 / 視野</th><td>50 × 38 × 40 mm</td><td>185 × 140 × 50 mm</td></tr>
-                    <tr><th scope="row">X、Y 軸解析度</th><td>20 μm/px</td><td>72 μm/px</td></tr>
-                    <tr><th scope="row">Z 軸解析度 (1σ)</th><td>15 μm</td><td>20 μm</td></tr>
-                    <tr><th scope="row">重複精度 (1σ)</th><td>≤ 7 μm</td><td>≤ 15 μm</td></tr>
-                    <tr><th scope="row">資料點數</th><td>2592 × 1944</td><td>2592 × 1944</td></tr>
+                    <tr><th scope="row">量測範圍 / 視野</th><td>185 × 103 × 50 mm</td></tr>
+                    <tr><th scope="row">X、Y 軸解析度</th><td>72 μm/px</td></tr>
+                    <tr><th scope="row">Z 軸解析度 (1σ, P95)</th><td>≤ 6 μm</td></tr>
+                    <tr><th scope="row">重複精度 (1σ)</th><td>≤ 2 μm</td></tr>
+                    <tr><th scope="row">資料點數</th><td>2592 × 1440</td></tr>
                 </tbody>
             </table>
         </div>
         <p class="spec-note">
-            ※ Z 軸解析度為單像素靜態雜訊 (1σ)；重複精度為元件級（ROI 平均）後之 1σ 值，經空間平均故小於單像素雜訊。<br>
-            ※ 高精度模式重複精度為系統熱機（約 10 分鐘）後，對 PCB 元件重複量測所得之元件平均高度合併標準差 (1σ)。<br>
-            ※ 大視野翹曲模式之規格數值，以漫反射階梯校正樣本靜態量測取得；偏光板等光澤或半透明工件的表現依表面狀態而異，建議先以實樣評估。<br>
+            ※ Z 軸解析度為連續 100 次量測之單像素標準差 (1σ) 的第 95 百分位；重複精度為同條件下 10 × 10 mm 區域平均高度之標準差 (1σ)。兩者皆為啟用系統校正後之數值。<br>
+            ※ 測試條件：系統熱機完成、室溫穩定 ±1 °C、靜態量測，使用標準底板。<br>
+            ※ 可量測視野隨工件高度增加而縮小；偏光板等光澤或半透明工件的表現依表面狀態而異，建議先以實樣評估。<br>
             ※ 實際表現依工件材質、表面狀態與環境條件而異。
         </p>
     </section>
