@@ -133,7 +133,10 @@
             width: 100%; height: 180px; border-radius: 8px; margin-bottom: 18px;
             object-fit: cover; border: 1px solid var(--fl-line);
         }
-        .learn-more { color: var(--fl-green-600); font-weight: 500; display: inline-block; margin-top: 10px; }
+        .learn-more { color: var(--fl-green-600); font-weight: 500; display: inline-block; margin-top: 10px; text-decoration: none; }
+        .learn-more:hover { text-decoration: underline; text-underline-offset: 4px; }
+        .section-lead { text-align: center; color: var(--fl-soft); max-width: 800px; margin: -28px auto 44px; }
+        .product-tag { display: block; font-family: var(--fl-font-mono); font-size: 0.85rem; font-weight: 500; color: var(--fl-green-600); margin-bottom: 4px; }
 
         /* Case cards */
         .case-title { color: var(--fl-green-800); font-size: 1.25rem; margin-top: 8px; font-weight: 500; }
@@ -163,9 +166,9 @@
         .adv-text p { color: var(--fl-soft); font-size: 0.98rem; }
 
         /* Contact */
-        .contact { text-align: center; background: var(--fl-canvas); }
+        .contact { text-align: center; background: var(--fl-surface); }
         .contact-box {
-            background: var(--fl-surface); border: 1px solid var(--fl-line);
+            background: var(--fl-canvas); border: 1px solid var(--fl-line);
             border-radius: var(--radius-card); padding: 56px 40px; max-width: 800px; margin: 0 auto;
         }
         .contact-box p { font-size: 1.08rem; margin-bottom: 30px; color: var(--fl-soft); }
@@ -202,8 +205,8 @@
             <a href="#home">首頁</a>
             <a href="#about">關於我們</a>
             <a href="#services">技術方案</a>
-            <a href="#cases">實戰案例</a>
             <a href="#advantages">企業優勢</a>
+            <a href="#cases">實戰案例</a>
             <a href="#contact">聯絡合作</a>
         </nav>
     </header>
@@ -262,13 +265,14 @@
             <h2 class="section-title">關於佳聯</h2>
             <p class="about-quote">「創造可以被利用的價值」</p>
             <p class="about-body">
-                佳聯光學科技的工程團隊，出身於光學材料大廠的技術部門，累計超過四十年的光學與設備開發經驗。我們把這套能力，用在解決傳統光學檢測難以處理的問題：µm 級翹曲、複雜章形辨識、腐蝕環境下的 3D 量測。我們不追求最多的客戶，而是選擇與夥伴深度合作，把每一個問題解決到底。
+                佳聯光學科技的核心工程團隊出身於光學材料大廠的技術部門，成員皆具十多年的光學與設備開發經驗。我們把這套能力，用在解決傳統光學檢測難以處理的問題：µm 級翹曲、複雜章形辨識、腐蝕環境下的 3D 量測。我們不追求最多的客戶，而是選擇與夥伴深度合作，把每一個問題解決到底。
             </p>
         </div>
     </section>
 
     <section class="services" id="services">
         <h2 class="section-title">核心技術與解決方案</h2>
+        <p class="section-lead">Topo 產品家族，涵蓋 AI 模型訓練、3D 量測與檢測流程整合。</p>
         <div class="services-grid">
             <div class="service-card">
                 <picture>
@@ -278,8 +282,9 @@
                         src="./assets/2025-12-11_17-27-09_188_annotated.jpg" alt="AI 視覺檢測模組標註瑕疵示意" class="service-image">
                 </picture>
                 <div class="service-icon"><i class="ph-fill ph-cpu"></i></div>
+                <span class="product-tag">Topo-Lab</span>
                 <h3>AI 視覺檢測模組</h3>
-                <p>以客戶實際樣本標註、在地化訓練檢測模型，用於外觀瑕疵、字元辨識 (OCR) 與複雜章形分類，補足傳統規則式 AOI 難以涵蓋的判斷。</p>
+                <p>以客戶實際樣本標註、在地化訓練檢測模型，用於外觀瑕疵、字元辨識 (OCR) 與複雜章形分類，補足傳統規則式 AOI 難以涵蓋的判斷。訓練成果可回饋至 Topo-Studio 平台。</p>
             </div>
             <div class="service-card" style="cursor: pointer;" onclick="window.location.href='3d-profiler.html'">
                 <picture>
@@ -290,8 +295,9 @@
                         alt="3D 輪廓量測軟體高度圖介面" class="service-image">
                 </picture>
                 <div class="service-icon"><i class="ph-fill ph-cube"></i></div>
-                <h3>Topo-Engine — µm 級 3D 量測</h3>
-                <p>以結構光相位偏移法 (Fringe Projection Profilometry) 量測三維形貌與翹曲，精度達 µm 級，對應 JEDEC 平整度基準。<br><span class="learn-more">了解更多 <i class="ph-fill ph-arrow-right"></i></span></p>
+                <span class="product-tag">Topo-Engine</span>
+                <h3>µm 級 3D 量測</h3>
+                <p>以結構光相位偏移法 (Fringe Projection Profilometry) 量測三維形貌與翹曲，精度達 µm 級，對應 JEDEC 平整度基準。<br><a href="3d-profiler.html" class="learn-more">了解更多 <i class="ph-fill ph-arrow-right" aria-hidden="true"></i></a></p>
             </div>
             <div class="service-card">
                 <picture>
@@ -302,6 +308,7 @@
                         alt="AOI 整合設備現場機台" class="service-image">
                 </picture>
                 <div class="service-icon"><i class="ph-fill ph-git-branch"></i></div>
+                <span class="product-tag">Topo-Studio</span>
                 <h3>No-Code AOI 整合平台</h3>
                 <p>圖形化編排 2D AOI、3D 量測與 OCR 流程，無需寫程式即可整合硬體控制與檢測邏輯。支援 Modbus、TCP/IP 等
                     PLC 協定，並可將檢測數據 (如 OCR 履歷) 拋轉至工廠 MES 系統。</p>
@@ -406,27 +413,6 @@
                     Box)。<br><br>
                     <strong class="case-label">應用場景：</strong>產線上的物件計數、姿態辨識、瑕疵定位與動態追蹤；模型針對現場條件訓練，維持穩定的檢出率。
                 </p>
-            </div>
-        </div>
-    </section>
-
-    <section class="products" id="products" style="background-color: var(--fl-surface);">
-        <h2 class="section-title">Topo 產品家族</h2>
-        <div class="services-grid">
-            <div class="service-card">
-                <div class="service-icon"><i class="ph-fill ph-graph"></i></div>
-                <h3>Topo-Studio</h3>
-                <p>No-Code AOI 整合平台。圖形化編排 2D AOI、3D 量測與 OCR 流程，無需寫程式即可整合硬體控制與檢測邏輯。</p>
-            </div>
-            <div class="service-card">
-                <div class="service-icon"><i class="ph-fill ph-cube"></i></div>
-                <h3>Topo-Engine</h3>
-                <p>µm 級 3D／翹曲量測核心。以結構光相位偏移法量測三維形貌，對應 JEDEC 平整度基準，驅動翹曲與 3D 幾何運算。</p>
-            </div>
-            <div class="service-card">
-                <div class="service-icon"><i class="ph-fill ph-flask"></i></div>
-                <h3>Topo-Lab</h3>
-                <p>AI 標註與模型訓練。以現場樣本在地化訓練檢測模型，將成果回饋 Topo-Studio 平台。</p>
             </div>
         </div>
     </section>
