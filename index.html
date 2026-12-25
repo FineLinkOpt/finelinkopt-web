@@ -90,8 +90,8 @@
             max-width: 780px; margin: 0 auto; width: 100%; text-align: center;
         }
         .hero-content { text-align: center; }
-        .hero h2 { font-size: 2.9rem; line-height: 1.28; margin-bottom: 20px; color: var(--fl-green-50); }
-        .hero h2 .gradient-text { color: #fff; }
+        .hero h1 { font-size: 2.9rem; line-height: 1.28; margin-bottom: 20px; color: var(--fl-green-50); }
+        .hero h1 .gradient-text { color: #fff; }
         .hero .slogan {
             font-size: 1rem; font-weight: 500; color: rgba(255,255,255,0.82);
             letter-spacing: 0.5px; margin-bottom: 16px;
@@ -184,7 +184,7 @@
         }
         @media (max-width: 768px) {
             .hero { padding-top: 132px; }
-            .hero h2 { font-size: 2.2rem; }
+            .hero h1 { font-size: 2.2rem; }
             .contact-box { padding: 40px 22px; }
         }
     </style>
@@ -199,7 +199,7 @@
             <img oncontextmenu='return false;' draggable='false' src="./assets/FineLinK_Logo_New.png"
                 alt="FineLink 佳聯光學科技 Logo" width="379" height="57"
                 style="height: 26px; width: auto;">
-            <h1>佳聯光學科技</h1>
+            <div class="site-name">佳聯光學科技</div>
         </div>
         <nav aria-label="主導覽">
             <a href="#home">首頁</a>
@@ -250,7 +250,7 @@
         <div class="hero-inner">
             <div class="hero-content">
                 <p class="slogan">Beyond Seeing, Smart Thinking, Exact Doing.</p>
-                <h2>交付可靠的<span class="gradient-text">光學檢測</span>能力</h2>
+                <h1>交付可靠的<span class="gradient-text">光學檢測</span>與 <span class="gradient-text">3D 量測</span>能力</h1>
                 <p class="lead">佳聯光學科技專注於解決光學檢測的各種挑戰。以 µm 級 3D 量測、AOI 檢測與 AI 模型訓練，把十多年光學工程能力整合進您現有的產線與設備。</p>
                 <div style="display: flex; gap: 14px; flex-wrap: wrap; justify-content: center;">
                     <a href="#services" class="cta-button">探索技術方案</a>
@@ -299,7 +299,7 @@
                 <h3>µm 級 3D 量測</h3>
                 <p>以結構光相位偏移法 (Fringe Projection Profilometry) 量測三維形貌與翹曲，精度達 µm 級，對應 JEDEC 平整度基準。<br><a href="3d-profiler.html" class="learn-more">了解更多 <i class="ph-fill ph-arrow-right" aria-hidden="true"></i></a></p>
             </div>
-            <div class="service-card">
+            <div class="service-card" style="cursor: pointer;" onclick="window.location.href='topo-studio.html'">
                 <picture>
                     <source srcset="./assets/PXL_20240926_035737463.webp" type="image/webp">
                     <img oncontextmenu='return false;' draggable='false' loading="lazy"
@@ -311,7 +311,7 @@
                 <span class="product-tag">Topo-Studio</span>
                 <h3>No-Code AOI 整合平台</h3>
                 <p>圖形化編排 2D AOI、3D 量測與 OCR 流程，無需寫程式即可整合硬體控制與檢測邏輯。支援 Modbus、TCP/IP 等
-                    PLC 協定，並可將檢測數據 (如 OCR 履歷) 拋轉至工廠 MES 系統。</p>
+                    PLC 協定，並可將檢測數據 (如 OCR 履歷) 拋轉至工廠 MES 系統。<br><a href="topo-studio.html" class="learn-more">了解更多 <i class="ph-fill ph-arrow-right" aria-hidden="true"></i></a></p>
             </div>
         </div>
     </section>

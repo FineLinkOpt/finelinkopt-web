@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Topo-Studio 是 No-Code AOI 視覺檢測平台：以圖形化流程整合 2D AOI、µm 級 3D 翹曲量測、AI 物件偵測與 OCR，免寫程式建立檢測流程，並可經 Modbus/TCP、TCP/IP 與產線 PLC 串接。">
+    <title>No-Code AOI 視覺檢測平台 Topo-Studio | 佳聯光學科技</title>
+    <link rel="canonical" href="https://www.finelinkopt.com/topo-studio.html">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="佳聯光學科技">
+    <meta property="og:locale" content="zh_TW">
+    <meta property="og:url" content="https://www.finelinkopt.com/topo-studio.html">
+    <meta property="og:title" content="No-Code AOI 視覺檢測平台 Topo-Studio | 佳聯光學科技">
+    <meta property="og:description" content="以圖形化流程整合 2D AOI、µm 級 3D 翹曲量測、AI 物件偵測與 OCR，免寫程式即可建立產線檢測流程。">
+    <meta property="og:image" content="https://www.finelinkopt.com/assets/Topo-Studio/flow-editor.jpg">
+    <meta property="og:image:width" content="1282">
+    <meta property="og:image:height" content="778">
+    <meta property="og:image:alt" content="Topo-Studio 圖形化檢測流程編輯畫面">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="No-Code AOI 視覺檢測平台 Topo-Studio | 佳聯光學科技">
+    <meta name="twitter:description" content="以圖形化流程整合 2D AOI、µm 級 3D 翹曲量測、AI 物件偵測與 OCR，免寫程式即可建立產線檢測流程。">
+    <meta name="twitter:image" content="https://www.finelinkopt.com/assets/Topo-Studio/flow-editor.jpg">
+
+    <link rel="icon" type="image/png" href="./assets/FineLinK_Logo_Rect1.png">
+    <link rel="apple-touch-icon" href="./assets/FineLinK_Logo_Rect1.png">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Topo-Studio",
+      "applicationCategory": "BusinessApplication",
+      "applicationSubCategory": "AOI 視覺檢測與 3D 量測軟體",
+      "operatingSystem": "Windows",
+      "description": "以圖形化流程整合 2D AOI、µm 級 3D 翹曲量測、AI 物件偵測與 OCR，免寫程式即可建立產線檢測流程。",
+      "image": "https://www.finelinkopt.com/assets/Topo-Studio/flow-editor.jpg",
+      "url": "https://www.finelinkopt.com/topo-studio.html",
+      "publisher": { "@type": "Organization", "name": "佳聯光學科技股份有限公司", "url": "https://www.finelinkopt.com/" }
+    }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css">
+    <link rel="stylesheet" href="./assets/styles.css">
+    <style>
+        .gradient-text { color: #fff; }
+
+        /* Hero — 與 3d-profiler.html 相同:頭尾同色的純色平塗 + 壽山署名等高線 */
+        .hero {
+            position: relative; overflow: hidden;
+            padding: 150px 5% 90px; text-align: center;
+            background:
+                linear-gradient(rgba(29,138,100,0.82), rgba(29,138,100,0.82)),
+                image-set(url('./assets/PXL_20240926_035737463.webp') type('image/webp'),
+                    url('./assets/PXL_20240926_035737463.jpg') type('image/jpeg')) center/cover no-repeat;
+        }
+        .hero-topo { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+        .hero-tag { position: relative; z-index: 1; font-family: var(--fl-font-mono); font-size: 1.05rem; font-weight: 500; color: #fff; margin-bottom: 10px; }
+        .hero-title { position: relative; z-index: 1; font-size: 2.6rem; font-weight: 500; line-height: 1.3; margin-bottom: 18px; color: #fff; }
+        .hero-desc { position: relative; z-index: 1; font-size: 1.1rem; color: rgba(255,255,255,0.9); max-width: 760px; margin: 0 auto; text-wrap: balance; }
+
+        .section-alt { background: var(--fl-surface); }
+        .lead-center { text-align: center; color: var(--fl-soft); margin: -20px auto 40px; max-width: 800px; }
+        .product-tag { display: block; font-family: var(--fl-font-mono); font-size: 0.85rem; font-weight: 500; color: var(--fl-green-600); margin-bottom: 6px; }
+
+        /* 卡片(產線整合) */
+        .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 24px; max-width: 1100px; margin: 0 auto; }
+        .card { background: var(--fl-surface); border: 1px solid var(--fl-line); border-radius: var(--radius-card); padding: 28px; }
+        .card-icon { font-size: 1.9rem; color: var(--fl-green-600); margin-bottom: 10px; line-height: 1.2; }
+        .card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+        .card p { color: var(--fl-soft); font-size: 0.96rem; line-height: 1.7; }
+        .text-link { color: var(--fl-green-600); font-weight: 500; text-decoration: none; }
+        .text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+        /* 核心特色 */
+        .feature-row { display: grid; grid-template-columns: 1.15fr 1fr; gap: 44px; align-items: center; max-width: 1100px; margin: 0 auto 64px; }
+        .feature-row:last-child { margin-bottom: 0; }
+        .feature-row.reverse .feature-shot { order: 2; }
+        .feature-shot img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--fl-line); }
+        .feature-copy h3 { font-size: 1.4rem; margin-bottom: 12px; }
+        .feature-copy p { color: var(--fl-soft); line-height: 1.8; }
+        .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+        .chips li { background: var(--fl-green-50); color: var(--fl-green-800); border-radius: 6px; padding: 4px 12px; font-size: 0.86rem; }
+        .shot-note { max-width: 1100px; margin: 32px auto 0; font-size: 0.82rem; color: var(--fl-muted); text-align: center; }
+
+        /* 六階段流程 */
+        .steps { list-style: none; display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; max-width: 1100px; margin: 0 auto 48px; }
+        .steps li { background: var(--fl-surface); border: 1px solid var(--fl-line); border-radius: var(--radius-card); padding: 18px 16px; }
+        .step-no { font-family: var(--fl-font-mono); font-size: 0.85rem; font-weight: 500; color: var(--fl-green-600); }
+        .steps h3 { font-size: 1.08rem; margin: 4px 0 6px; }
+        .steps p { font-size: 0.86rem; color: var(--fl-soft); line-height: 1.6; }
+
+        .spec-table-wrap { max-width: 1100px; margin: 0 auto; }
+        .spec-table { width: 100%; border-collapse: collapse; font-size: 0.96rem; background: var(--fl-surface); }
+        .spec-table th, .spec-table td { padding: 13px 18px; border: 1px solid var(--fl-line); text-align: left; line-height: 1.7; }
+        .spec-table thead th { background: var(--fl-green-50); color: var(--fl-green-800); font-weight: 500; }
+        .spec-table tbody th { color: var(--fl-ink); font-weight: 500; white-space: nowrap; }
+
+        .cta-band { text-align: center; background: var(--fl-surface); }
+        .cta-button {
+            display: inline-block; padding: 12px 28px; background: var(--fl-green-500); color: #fff;
+            border: 1px solid var(--fl-green-500); border-radius: var(--radius-control);
+            font-size: 1rem; font-weight: 500; text-decoration: none;
+            transition: background var(--transition-speed);
+        }
+        .cta-button:hover { background: var(--fl-green-600); }
+
+        @media (max-width: 960px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+        @media (max-width: 900px) {
+            .feature-row { grid-template-columns: 1fr; gap: 24px; }
+            .feature-row.reverse .feature-shot { order: 0; }
+        }
+        @media (max-width: 768px) { .hero-title { font-size: 2rem; } }
+        @media (max-width: 560px) {
+            .steps { grid-template-columns: repeat(2, 1fr); }
+            .spec-table th, .spec-table td { padding: 11px 12px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main-content">跳至主內容</a>
+
+    <header>
+        <div class="logo-container" style="display: flex; align-items: center; gap: 12px;">
+            <img oncontextmenu='return false;' draggable='false' src="./assets/FineLinK_Logo_New.png"
+                alt="FineLink 佳聯光學科技 Logo" width="379" height="57"
+                style="height: 26px; width: auto;">
+            <div class="site-name">佳聯光學科技</div>
+        </div>
+        <nav aria-label="主導覽">
+            <a href="index.html">首頁</a>
+            <a href="index.html#about">關於我們</a>
+            <a href="index.html#services">技術方案</a>
+            <a href="index.html#advantages">企業優勢</a>
+            <a href="index.html#cases">實戰案例</a>
+            <a href="index.html#contact">聯絡合作</a>
+        </nav>
+    </header>
+
+    <main id="main-content">
+
+    <section class="hero">
+        <svg class="hero-topo" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+            <!-- 品牌署名等高線:高雄壽山 (Shoushan) 真實地形,SRTM1 30m DEM (NASA/USGS public domain) 自算等值線,旋轉 90° 適配寬幅 hero。母題規範見 04_UI/FineLink-HMI-Guidelines-v1.md -->
+            <g fill="none" stroke="#ffffff" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.32">
+                <path d="M-7.3 -78.5L9.8 -100.0L27.0 -101.3L78.3 -74.0L129.6 -31.0L180.8 -29.0L232.1 -13.8L334.9 -17.5L428.9 -7.1L480.2 -13.8L505.8 -25.7L522.8 -55.2L625.6 -154.8L676.9 -185.1L711.1 -193.3L779.6 -225.9L822.4 -260.0L847.9 -268.0L890.7 -249.2L916.4 -220.9L942.0 -212.1L971.2 -181.5L1044.7 -165.9L1078.5 -142.0L1104.5 -111.1L1157.7 -94.7L1166.3 -71.1L1165.0 -31.5L1130.1 14.6L1108.7 71.0L1164.3 95.8L1215.6 88.7L1249.9 93.1L1301.3 134.2L1312.7 150.0L1309.8 157.9L1258.4 185.0L1215.6 188.3L1164.3 180.5L1138.8 196.8L1096.0 168.8L1078.8 173.0L1044.7 214.1L1020.1 260.4L903.4 315.8L879.9 355.3L850.0 378.9L779.6 460.1L753.9 474.9L713.3 481.5L664.8 513.2L568.8 552.6"/>
+                <path d="M845.8 552.6L836.3 529.0L840.4 497.3L856.4 487.5L898.6 481.5L909.0 442.1L959.2 424.0L967.9 378.9L984.7 367.5L1023.8 363.2L1039.4 315.8L1061.8 308.2L1096.0 317.5L1109.8 363.2L1119.8 371.1L1232.8 385.9L1235.9 394.7L1179.8 465.8L1111.0 521.1L1070.3 539.6L987.2 552.6"/>
+                <path d="M-7.3 91.6L-7.1 23.8L1.3 -11.1L9.8 -19.5L44.0 3.0L55.8 -31.5L69.7 -38.3L138.1 -6.0L180.8 -10.3L257.9 2.7L334.9 -2.4L428.9 10.3L505.8 -1.8L531.5 -17.2L632.6 -142.0L685.5 -168.5L788.1 -203.6L839.4 -241.0L856.4 -235.7L878.6 -213.0L876.1 -173.7L883.6 -165.8L1036.0 -150.8L1061.8 -136.0L1087.5 -101.8L1138.8 -79.1L1144.9 -39.4L1089.7 55.3L1087.3 78.9L1170.1 110.6L1249.9 108.8L1277.8 134.2L1278.5 157.9L1258.4 170.1L1232.8 173.8L1138.8 160.4L1087.5 144.4L1050.2 150.0L1036.5 165.7L1010.5 244.9L890.7 302.9L865.9 347.3L762.4 454.3L685.5 477.5L642.8 505.8L565.8 541.0L499.2 552.6"/>
+                <path d="M852.1 536.8L848.2 513.2L856.4 500.2L907.7 492.1L918.2 450.0L967.9 434.3L976.2 387.0L984.7 378.9L1035.9 371.1L1053.2 323.6L1087.5 328.3L1096.3 371.1L1120.6 402.6L1078.8 447.3L962.1 529.0L882.2 546.2L865.1 546.3L852.1 536.8"/>
+                <path d="M-7.3 153.5L18.5 68.0L48.5 39.5L86.8 26.7L103.8 8.2L146.6 10.0L180.8 2.7L266.4 14.6L326.2 8.5L377.6 21.7L505.8 10.4L541.0 -7.9L574.3 -39.4L634.1 -128.5L685.5 -153.2L796.6 -189.3L830.9 -212.4L848.6 -205.2L842.9 -165.8L865.1 -143.9L1027.5 -140.1L1052.3 -126.2L1078.8 -91.0L1122.9 -71.1L1132.2 -55.2L1130.4 -39.4L1078.3 47.4L1071.2 86.8L1087.5 99.7L1164.3 121.9L1241.3 120.1L1259.5 134.2L1258.4 153.2L1224.3 160.4L1138.8 146.9L1070.3 125.4L1044.7 128.0L1022.9 150.0L1015.5 197.4L995.5 236.8L879.6 292.1L853.4 339.4L753.9 445.8L665.0 473.6L565.8 529.8L471.7 549.5L412.2 552.6"/>
+                <path d="M-7.3 253.2L9.8 176.2L35.5 157.1L84.4 150.0L59.9 94.7L73.1 71.0L95.3 70.2L198.1 101.3L204.0 86.8L195.5 47.4L206.6 34.1L317.7 32.0L360.4 45.5L514.5 26.7L582.5 -15.8L642.8 -102.4L694.1 -116.9L736.8 -139.2L813.7 -133.3L865.1 -94.7L916.4 -116.7L933.5 -116.1L967.7 -99.4L1001.9 -115.0L1019.0 -113.8L1031.5 -102.6L1040.1 -71.1L1083.1 -47.3L1089.9 -31.5L1085.1 -7.9L1044.7 61.1L1010.5 80.5L999.7 94.7L994.7 189.5L984.7 206.1L953.7 228.9L856.4 276.0L818.0 339.4L770.9 383.6L745.3 419.8L625.6 465.0L582.8 500.5L454.5 534.3L129.6 547.9L9.8 538.8L1.1 529.0L-7.3 483.6"/>
+                <path d="M-7.3 274.0L8.3 205.3L18.5 194.4L61.2 175.2L103.8 184.6L117.7 173.6L100.8 118.5L103.8 108.2L155.3 111.2L178.4 126.4L187.0 150.0L198.1 149.3L233.7 110.6L222.7 63.2L229.2 47.4L257.9 44.4L351.9 56.6L523.0 33.4L583.1 -0.0L642.8 -75.6L736.8 -112.9L759.3 -110.5L774.4 -79.0L822.4 -47.3L841.8 -47.3L860.8 -71.1L924.9 -86.5L959.2 -67.5L1001.9 -61.3L1044.7 -42.8L1062.7 -31.5L1069.3 -15.8L1036.0 47.6L995.4 71.0L982.7 86.8L977.2 142.1L982.7 181.5L976.2 197.4L942.6 221.1L847.9 266.6L802.3 339.4L728.1 412.7L617.0 455.6L574.3 489.9L540.0 491.3L454.5 521.9L129.6 542.0L14.4 529.0L1.3 504.8L-7.3 447.0"/>
+                <path d="M-7.3 292.9L9.8 238.6L27.0 218.2L69.7 200.6L103.8 214.5L138.1 193.7L163.8 191.3L206.6 173.3L251.1 126.4L257.9 68.6L334.9 74.3L403.2 57.5L523.0 43.1L574.3 23.1L610.0 23.8L612.1 -7.9L625.6 -28.5L711.1 -68.8L762.4 -57.6L873.6 -1.9L915.0 -7.9L942.0 -33.3L959.2 -36.8L1027.5 -30.4L1041.3 -23.6L1047.8 -7.9L1027.5 33.7L968.8 78.9L961.9 142.1L967.7 181.5L959.2 195.7L839.4 256.8L794.4 331.5L711.1 409.0L608.5 446.3L574.3 471.2L540.0 473.8L454.5 509.8L257.9 517.5L129.6 533.5L18.5 510.5L1.3 474.8L-7.3 418.8"/>
+                <path d="M0.6 426.2L-4.5 323.6L9.8 271.1L61.2 243.7L112.5 245.7L212.2 213.2L300.6 103.5L488.7 64.1L565.8 64.3L659.8 51.1L685.7 31.7L701.6 -7.9L736.8 -25.1L805.3 -7.9L847.9 34.7L882.2 41.8L924.9 35.5L940.7 47.4L933.1 78.9L930.7 181.5L822.4 229.7L781.0 315.8L702.6 388.4L634.1 412.7L540.0 431.8L480.2 479.4L386.2 489.6L240.8 485.5L189.4 501.6L86.8 497.4L18.5 468.3L0.6 426.2"/>
+                <path d="M0.8 386.8L0.3 307.9L18.5 275.7L61.2 257.6L112.5 257.1L215.1 226.5L246.9 181.5L292.1 140.2L351.9 106.9L488.7 73.0L565.8 77.8L617.0 65.9L659.8 69.3L683.9 63.2L695.5 55.3L719.6 4.6L736.8 -7.2L775.4 -0.0L796.6 13.5L805.2 69.8L830.9 113.5L882.2 115.6L911.3 142.1L907.6 173.6L856.4 201.3L812.7 213.2L775.1 307.9L702.6 376.4L634.1 398.6L582.8 387.1L565.8 390.2L531.5 412.1L497.3 455.5L463.2 472.5L377.6 478.5L240.8 469.6L180.8 489.6L78.3 479.9L18.5 452.9L5.8 426.2L0.8 386.8"/>
+                <path d="M1.3 347.3L5.1 307.9L18.5 287.0L61.2 270.4L112.5 268.0L215.1 238.6L232.1 226.2L257.9 186.0L292.1 161.1L326.2 149.3L351.9 120.7L480.2 83.4L514.5 80.7L565.8 89.5L625.6 77.5L694.1 97.6L753.9 83.4L813.7 156.6L850.5 173.6L846.8 181.5L805.2 198.7L781.7 244.7L768.2 300.0L702.6 364.8L634.1 386.3L591.3 374.4L561.6 378.9L521.5 402.6L488.7 444.5L446.0 463.5L386.2 467.9L240.8 455.6L180.8 476.1L69.7 462.9L35.5 450.8L16.0 434.3L1.3 347.3"/>
+                <path d="M18.3 371.1L12.2 331.5L27.0 308.0L61.2 294.4L112.5 292.0L223.6 262.5L283.6 193.4L454.5 108.5L497.3 102.2L565.8 112.4L625.6 103.5L711.1 143.9L745.3 143.7L775.7 173.6L777.0 197.4L758.0 244.7L750.0 292.1L711.1 337.9L634.1 367.2L582.8 359.5L548.6 369.3L505.8 393.1L471.7 428.8L446.0 439.6L386.2 446.8L257.9 433.9L163.8 439.9L61.2 414.6L18.3 371.1"/>
+                <path d="M25.9 355.3L25.9 331.5L52.5 311.4L121.0 305.0L232.1 279.4L285.0 205.3L454.5 117.5L625.6 120.2L668.3 134.4L711.1 166.6L751.6 173.6L761.3 189.5L740.8 292.1L711.1 329.3L634.1 359.6L582.8 354.7L551.0 363.2L505.8 384.9L472.8 418.3L446.0 430.9L377.6 437.9L283.6 422.0L180.8 425.6L69.7 392.8L44.0 378.3L25.9 355.3"/>
+                <path d="M50.5 355.3L53.7 339.4L78.3 323.8L121.0 323.8L172.3 306.4L232.1 308.7L252.1 292.1L266.4 244.7L283.6 220.1L411.7 142.4L454.5 126.0L608.5 133.4L643.2 142.1L676.9 157.2L729.7 197.4L739.1 213.2L735.2 284.2L711.1 321.1L625.6 354.8L582.8 351.0L538.7 363.2L505.1 378.9L471.7 410.6L446.0 423.5L377.6 430.2L292.1 407.1L180.8 408.8L86.8 385.5L50.5 355.3"/>
+                <path d="M279.6 355.3L289.9 244.7L343.4 197.6L437.5 147.9L471.7 143.2L608.5 156.9L694.1 200.3L716.4 228.9L722.0 276.4L702.6 312.5L625.6 344.1L574.3 345.0L517.5 363.2L446.0 409.2L369.0 411.6L295.5 371.1L279.6 355.3"/>
+                <path d="M300.5 300.0L300.1 252.6L326.7 221.1L418.0 165.7L446.0 156.3L608.5 167.8L694.1 213.3L714.2 260.4L710.9 292.1L694.1 311.1L624.4 339.4L574.3 341.5L514.5 360.1L437.5 402.6L377.6 400.3L324.3 371.1L305.8 347.3L300.5 300.0"/>
+                <path d="M317.2 300.0L313.8 260.4L334.9 226.5L437.5 171.5L600.0 176.0L642.8 204.5L686.8 221.1L706.3 268.5L703.2 292.1L685.5 309.0L617.0 337.0L574.3 337.8L514.5 356.0L437.5 392.6L377.6 381.7L351.9 369.3L333.3 347.3L317.2 300.0"/>
+                <path d="M351.3 292.1L349.5 260.4L360.0 236.8L420.4 213.7L582.8 228.5L668.3 266.4L679.9 284.2L670.3 300.0L617.0 327.2L565.8 329.6L437.5 368.5L411.7 362.7L377.6 337.6L351.3 292.1"/>
+                <path d="M367.8 284.2L378.0 252.6L428.9 239.5L514.5 255.0L548.6 249.8L600.0 261.6L649.8 284.2L653.5 292.1L608.5 323.2L565.8 319.8L514.5 339.4L428.9 349.7L386.2 318.2L367.8 284.2"/>
+            </g>
+            <g fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.40">
+                <path d="M-7.3 203.7L9.8 138.9L44.0 122.7L43.1 78.9L69.7 50.6L103.8 47.9L129.6 34.6L155.3 40.2L189.4 17.2L266.4 24.7L317.7 19.1L369.0 34.2L514.5 17.7L574.3 -22.2L641.2 -118.3L770.9 -162.4L813.7 -163.2L865.1 -126.2L1019.0 -130.1L1044.7 -114.8L1070.3 -76.2L1114.2 -55.2L1099.5 -7.9L1053.2 75.6L1019.2 110.6L1006.6 150.0L1006.3 189.5L993.3 214.9L967.7 237.1L867.1 284.2L829.0 347.3L745.3 437.3L651.3 466.6L574.3 516.1L523.0 524.0L471.7 541.7L155.9 552.6"/>
+                <path d="M120.7 552.6L9.8 546.6L-7.3 521.7"/>
+                <path d="M-7.3 319.9L1.3 273.6L18.5 250.5L61.2 226.4L103.8 234.2L206.6 195.2L257.9 141.1L283.6 90.7L334.9 89.4L480.2 55.8L643.2 39.5L661.1 23.8L652.3 -0.0L659.8 -12.7L736.8 -40.7L762.4 -38.6L813.7 -17.5L873.6 23.0L924.9 11.2L976.2 -18.3L1008.9 -15.8L1022.9 -0.0L1012.4 23.8L951.6 78.9L952.4 173.6L945.7 189.5L830.9 246.1L787.3 323.6L702.6 400.8L540.0 455.3L480.2 491.3L446.0 499.4L257.9 500.3L129.6 518.7L78.3 510.9L27.0 491.6L9.8 476.7L-7.3 364.2"/>
+                <path d="M9.0 371.1L6.9 323.6L18.5 299.2L52.5 284.2L112.5 279.6L215.1 250.8L232.1 241.0L257.9 201.0L283.6 180.5L334.4 157.9L369.0 131.5L463.2 96.6L505.8 90.7L565.8 101.1L617.0 88.9L702.6 118.5L745.3 102.9L762.4 118.2L793.4 173.6L756.6 300.0L711.1 347.6L634.1 376.0L591.3 365.6L557.2 372.4L514.5 395.8L480.2 434.9L446.0 451.1L394.7 457.6L249.3 443.9L180.8 460.1L103.8 454.5L27.0 428.1L9.0 371.1"/>
+                <path d="M83.1 363.2L86.8 347.3L129.6 352.9L172.3 331.4L216.9 355.3L172.3 383.0L129.6 370.3L103.8 375.7L83.1 363.2"/>
+                <path d="M245.2 355.3L246.1 339.4L271.5 300.0L274.3 252.6L283.6 235.0L341.9 189.5L446.0 136.5L480.2 133.4L608.5 145.7L676.9 175.1L725.7 221.1L727.8 284.2L702.6 319.8L625.6 349.4L582.8 347.3L528.1 363.2L446.0 416.6L360.4 419.0L274.9 382.2L245.2 355.3"/>
+                <path d="M333.7 292.1L331.7 260.4L347.7 228.9L428.9 192.0L548.6 199.0L600.0 189.7L642.8 221.5L685.2 236.8L696.1 276.4L686.5 300.0L619.6 331.5L557.2 337.5L437.5 381.8L403.2 374.0L369.0 354.2L351.9 334.6L333.7 292.1"/>
+            </g>
+        </svg>
+        <p class="hero-tag">Topo-Studio</p>
+        <h1 class="hero-title">No-Code AOI 視覺檢測平台</h1>
+        <p class="hero-desc">用拖拉與接線建立檢測流程，將 2D AOI、µm 級 3D 翹曲量測、AI 物件偵測與 OCR 整合在同一套軟體。</p>
+    </section>
+
+    <section class="section-alt">
+        <h2 class="section-title">核心特色</h2>
+        <div class="feature-row">
+            <div class="feature-shot">
+                <picture>
+                    <source srcset="./assets/Topo-Studio/flow-editor.webp" type="image/webp">
+                    <img oncontextmenu='return false;' draggable='false' loading="lazy"
+                        width="1282" height="778"
+                        src="./assets/Topo-Studio/flow-editor.jpg"
+                        alt="Topo-Studio 圖形化流程編輯畫面，串接點雲檔案、高度前處理與翹曲量測節點">
+                </picture>
+            </div>
+            <div class="feature-copy">
+                <span class="product-tag">No-Code × Warpage</span>
+                <h3>圖形化編排與 µm 級翹曲量測</h3>
+                <p>拖拉節點、設定參數、接線，即可完成檢測流程，無需撰寫程式。平面擬合會排除離群點，並支援 JEDEC 三點基準，計算 Warp、Bow、Flatness 與 Coplanarity。</p>
+                <ul class="chips"><li>No-Code 流程</li><li>Warp / Bow</li><li>Coplanarity</li><li>GR&amp;R 報告</li></ul>
+            </div>
+        </div>
+        <div class="feature-row reverse">
+            <div class="feature-shot">
+                <picture>
+                    <source srcset="./assets/Topo-Studio/ocr-detection.webp" type="image/webp">
+                    <img oncontextmenu='return false;' draggable='false' loading="lazy"
+                        width="640" height="388"
+                        src="./assets/Topo-Studio/ocr-detection.jpg"
+                        alt="電路板上的 IC、電阻與電容偵測及 OCR 文字框結果">
+                </picture>
+            </div>
+            <div class="feature-copy">
+                <span class="product-tag">OCR × AI Detection</span>
+                <h3>AI 物件偵測與 OCR 文字辨識</h3>
+                <p>先由 AI 找出元件與文字位置，再辨識字元，用於複雜底紋上的標記讀取。可結合彩色影像與高度資料，逐件量測並統計良率。</p>
+                <ul class="chips"><li>兩階段 OCR</li><li>AI 物件偵測</li><li>彩色＋高度融合</li></ul>
+            </div>
+        </div>
+        <div class="feature-row">
+            <div class="feature-shot">
+                <picture>
+                    <source srcset="./assets/Topo-Studio/point-cloud.webp" type="image/webp">
+                    <img oncontextmenu='return false;' draggable='false' loading="lazy"
+                        width="1092" height="673"
+                        src="./assets/Topo-Studio/point-cloud.jpg"
+                        alt="風扇零件的 3D 點雲高度色彩圖">
+                </picture>
+            </div>
+            <div class="feature-copy">
+                <span class="product-tag">3D Height</span>
+                <h3>3D 高度量測與點雲檢視</h3>
+                <p>可讀取 PLY 點雲與 3D 深度相機資料，以 GPU 即時渲染，並用游標讀取任一點的 X、Y 與高度。高度色彩可與原始紋理混合顯示，方便比對缺陷位置。</p>
+                <ul class="chips"><li>PLY 點雲</li><li>GPU 渲染</li><li>形貌分解</li></ul>
+            </div>
+        </div>
+        <p class="shot-note">畫面為示範資料，部分標記已模糊處理；實際介面依版本而異。</p>
+    </section>
+
+    <section>
+        <h2 class="section-title">六階段檢測流程</h2>
+        <p class="lead-center">從取得資料到送出結果，每個階段都有對應的功能節點，可依工件自由組合。</p>
+        <ol class="steps">
+            <li><span class="step-no">01</span><h3>來源</h3><p>從相機、3D 感測器或檔案取得影像與高度資料</p></li>
+            <li><span class="step-no">02</span><h3>前處理</h3><p>去傾斜、濾波與增強，整理出可量測的資料</p></li>
+            <li><span class="step-no">03</span><h3>偵測</h3><p>定位工件，辨識物件、文字與條碼</p></li>
+            <li><span class="step-no">04</span><h3>量測</h3><p>取得翹曲、階差、尺寸與體積等數值</p></li>
+            <li><span class="step-no">05</span><h3>判定</h3><p>依閾值或多條件規則判定 OK / NG</p></li>
+            <li><span class="step-no">06</span><h3>輸出</h3><p>存檔留證，並將結果送往 PLC</p></li>
+        </ol>
+        <div class="spec-table-wrap">
+            <table class="spec-table">
+                <thead><tr><th scope="col">階段</th><th scope="col">主要功能</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">來源</th><td>Topo-Engine、3D 深度相機、PLY 點雲、高度圖檔案、工業相機 (GenICam)、影像檔案</td></tr>
+                    <tr><th scope="row">前處理</th><td>高度圖前處理、平面去傾斜、高度分割、二值化、形態學、Canny 邊緣、表面缺陷分割、影像比對</td></tr>
+                    <tr><th scope="row">偵測</th><td>AI 物件偵測、OCR、條碼 / QR、模板定位、物件篩選與合併</td></tr>
+                    <tr><th scope="row">量測</th><td>翹曲 (Warp / Bow / Flatness / Coplanarity)、形貌分解、高度統計、剖面線、多區域階差、體積、卡尺、邊緣寬度</td></tr>
+                    <tr><th scope="row">判定</th><td>OK / NG、閾值判定、多條件規則、文字比對、批次彙總</td></tr>
+                    <tr><th scope="row">輸出</th><td>結果疊圖、影像存檔、CSV 紀錄、量測趨勢圖、TCP/IP、Modbus/TCP</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="section-alt">
+        <h2 class="section-title">與產線及設備整合</h2>
+        <div class="card-grid">
+            <div class="card">
+                <div class="card-icon"><i class="ph-fill ph-plugs-connected" aria-hidden="true"></i></div>
+                <h3>PLC 與產線通訊</h3>
+                <p>以 Modbus/TCP 或 TCP/IP 將判定結果與量測值送往 PLC，並保留 CSV 與影像紀錄供追溯。</p>
+            </div>
+            <div class="card">
+                <div class="card-icon"><i class="ph-fill ph-camera" aria-hidden="true"></i></div>
+                <h3>相機與 3D 感測器</h3>
+                <p>支援 GenICam 工業相機，並可匯入標準 PLY 點雲，沿用現有的 3D 感測器資料。</p>
+            </div>
+            <div class="card">
+                <div class="card-icon"><i class="ph-fill ph-cube" aria-hidden="true"></i></div>
+                <h3>搭配 Topo-Engine 量測設備</h3>
+                <p>直接取用 Topo-Engine 的 µm 級高度資料，進行翹曲與輪廓量測。<br><a href="3d-profiler.html" class="text-link">查看 3D 輪廓量測設備 <i class="ph-fill ph-arrow-right" aria-hidden="true"></i></a></p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="section-title">適用領域</h2>
+        <p class="lead-center" style="margin-bottom: 0;">半導體封裝、SMT、PCB、IC 載板、記憶體模組、金屬加工、塑膠射出與精密零件。實際可行性依工件與檢測條件而定，建議先以實樣評估。</p>
+    </section>
+
+    <section class="cta-band">
+        <h2 class="section-title">用您的樣品評估檢測流程</h2>
+        <p class="lead-center">提供工件、檢測項目與產線條件，我們的工程團隊會回覆評估建議。</p>
+        <a href="index.html#contact" class="cta-button">預約軟體 Demo</a>
+    </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 佳聯光學科技股份有限公司 FineLink Optical Technology. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('contextmenu', function (e) {
+            if (e.target.tagName === 'IMG') {
+                e.preventDefault();
+            }
+        });
+    </script>
+</body>
+
+</html>
